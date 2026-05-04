@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-adsense-account" content="ca-pub-5874382709730186" />
+    <meta name="theme-color" content="#2367f4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="팀플재판소" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>팀플재판소 | 무임승차 하는 자에게 의사봉으로 후리기</title>
+    <link rel="icon" type="image/svg+xml" href="/static/img/tfj-logo-bg.svg" />
+    <link rel="apple-touch-icon" href="/static/img/pwa/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="description"
+        content="역할, 마감, 진행도, 기여도 리포트까지 한 번에 관리하는 대학생 팀플 기록 서비스" />
+    <style>
+        :root {
+            --bg: #f7f8fb;
+            --card: #ffffff;
+            --text: #101828;
+            --muted: #667085;
+            --primary: #5b5ff5;
+            --primary-dark: #3f43d9;
+            --accent: #ffb020;
+            --danger: #ef4444;
+            --success: #16a34a;
+            --line: #e4e7ec;
+            --shadow: 0 24px 70px rgba(16, 24, 40, 0.12);
+            --radius: 28px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            word-break: keep-all;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg,
+        canvas,
+        video,
+        iframe {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            min-width: 0;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: rgba(247, 248, 251, 0.82);
+            border-bottom: 1px solid rgba(228, 231, 236, 0.85);
+        }
+
+        .nav-inner {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            letter-spacing: 0;
+            font-size: 20px;
+            min-width: 0;
+            white-space: nowrap;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            display: block;
+            flex: 0 0 auto;
+            border: 1px solid rgba(91, 95, 245, 0.16);
+            border-radius: 12px;
+            background: #fff;
+            object-fit: contain;
+            box-shadow: 0 12px 28px rgba(91, 95, 245, 0.18);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 850;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+            white-space: nowrap;
+            font-size: 15px;
+            max-width: 100%;
+            line-height: 1.22;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 16px 36px rgba(91, 95, 245, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-ghost {
+            background: white;
+            border-color: var(--line);
+            color: var(--text);
+        }
+
+        .hero {
+            position: relative;
+            padding: 86px 0 76px;
+            isolation: isolate;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        .hero::before {
+            width: 460px;
+            height: 460px;
+            background: rgba(91, 95, 245, 0.16);
+            top: -90px;
+            right: -140px;
+        }
+
+        .hero::after {
+            width: 340px;
+            height: 340px;
+            background: rgba(255, 176, 32, 0.22);
+            left: -170px;
+            bottom: 20px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+            align-items: center;
+            gap: 48px;
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: rgba(91, 95, 245, 0.09);
+            color: var(--primary-dark);
+            font-size: 14px;
+            font-weight: 850;
+        }
+
+        .eyebrow-logo {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            flex: 0 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.05;
+            letter-spacing: 0;
+            margin-bottom: 24px;
+            max-width: 780px;
+            text-wrap: balance;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+
+        .hero h1 .hero-title-line:last-child,
+        .hero h1 .hero-title-line:last-child span {
+            color: var(--primary);
+        }
+
+        .hero h1 > .hero-title-line {
+            display: block;
+        }
+
+        .hero-title-chunk {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .hero-copy {
+            color: var(--muted);
+            font-size: 19px;
+            max-width: 620px;
+            margin-bottom: 34px;
+            letter-spacing: 0;
+            text-wrap: pretty;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 26px;
+        }
+
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .trust-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(228, 231, 236, 0.9);
+            border-radius: 34px;
+            box-shadow: var(--shadow);
+            padding: 22px;
+            transform: rotate(1deg);
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .mock-window {
+            background: #0f172a;
+            border-radius: 26px;
+            overflow: hidden;
+            color: white;
+            min-width: 0;
+        }
+
+        .mock-top {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .mock-body {
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .court-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            color: #c7d2fe;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+            line-height: 1.2;
+            letter-spacing: 0;
+            margin-bottom: 20px;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .stat small {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .stat strong {
+            font-size: 23px;
+            letter-spacing: 0;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: white;
+            color: var(--text);
+            border-radius: 18px;
+            padding: 14px 15px;
+            min-width: 0;
+        }
+
+        .task strong {
+            font-size: 14px;
+            overflow-wrap: break-word;
+        }
+
+        .task p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+            overflow-wrap: break-word;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 68px;
+            padding: 6px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .badge.green {
+            background: rgba(22, 163, 74, 0.12);
+            color: #15803d;
+        }
+
+        .badge.yellow {
+            background: rgba(255, 176, 32, 0.18);
+            color: #b45309;
+        }
+
+        .badge.red {
+            background: rgba(239, 68, 68, 0.12);
+            color: #dc2626;
+        }
+
+        section {
+            padding: 78px 0;
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin-bottom: 38px;
+        }
+
+        .section-head.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .kicker {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.14;
+            letter-spacing: 0;
+            margin-bottom: 14px;
+            text-wrap: balance;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 18px;
+            letter-spacing: 0;
+            text-wrap: pretty;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .problem-card,
+        .feature-card,
+        .pricing-card,
+        .step-card,
+        .faq-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 34px rgba(16, 24, 40, 0.055);
+        }
+
+        .problem-card {
+            padding: 24px;
+            min-height: 214px;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: rgba(91, 95, 245, 0.1);
+            color: var(--primary);
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .problem-card h3,
+        .feature-card h3,
+        .step-card h3,
+        .pricing-card h3 {
+            letter-spacing: 0;
+            line-height: 1.25;
+            font-size: 21px;
+            margin-bottom: 9px;
+            text-wrap: balance;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .problem-card p,
+        .feature-card p,
+        .step-card p,
+        .pricing-card p,
+        .faq-card p {
+            color: var(--muted);
+            font-size: 15.5px;
+            text-wrap: pretty;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: center;
+            gap: 42px;
+        }
+
+        .judge-card {
+            position: relative;
+            background: linear-gradient(145deg, #171b44, #111827);
+            color: white;
+            border-radius: 36px;
+            padding: 36px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .judge-card::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -80px;
+            top: -80px;
+            border-radius: 999px;
+            background: rgba(91, 95, 245, 0.45);
+            filter: blur(4px);
+        }
+
+        .judge-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .judge-card h3 {
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: 0;
+            margin-bottom: 14px;
+            text-wrap: balance;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .judge-card p {
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .report-box {
+            background: white;
+            color: var(--text);
+            border-radius: 24px;
+            padding: 18px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .report-row {
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr) 52px;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 999px;
+            background: #edf0f7;
+            overflow: hidden;
+        }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--primary), #8b5cf6);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-card {
+            padding: 26px;
+        }
+
+        .feature-card.highlight {
+            background: linear-gradient(145deg, var(--primary), #8b5cf6);
+            color: white;
+        }
+
+        .feature-card.highlight p,
+        .feature-card.highlight .icon {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .feature-card.highlight .icon {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            counter-reset: step;
+        }
+
+        .step-card {
+            padding: 24px;
+            position: relative;
+        }
+
+        .step-no {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--text);
+            color: white;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .pricing {
+            background: #111827;
+            color: white;
+        }
+
+        .pricing .section-head p {
+            color: #cbd5e1;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .pricing-card {
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        .pricing-card.popular {
+            background: white;
+            color: var(--text);
+            transform: translateY(-12px);
+        }
+
+        .plan-label {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 6px 10px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: rgba(91, 95, 245, 0.14);
+            color: #c7d2fe;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .pricing-card.popular .plan-label {
+            background: rgba(91, 95, 245, 0.1);
+            color: var(--primary-dark);
+        }
+
+        .price {
+            font-size: 42px;
+            line-height: 1;
+            letter-spacing: 0;
+            font-weight: 950;
+            margin: 22px 0 8px;
+        }
+
+        .price small {
+            font-size: 15px;
+            color: var(--muted);
+            letter-spacing: 0;
+            font-weight: 800;
+        }
+
+        .pricing-card:not(.popular) p,
+        .pricing-card:not(.popular) li {
+            color: #cbd5e1;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin: 24px 0 0;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .pricing-card li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 900;
+            margin-right: 8px;
+        }
+
+        .partners {
+            background: linear-gradient(135deg, #f3f4ff, #fff8eb);
+        }
+
+        .partner-box {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 36px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .partner-badge {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 7px 12px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: rgba(91, 95, 245, 0.1);
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .partner-box h2 {
+            margin-bottom: 12px;
+        }
+
+        .partner-box p {
+            color: var(--muted);
+            font-size: 17px;
+            letter-spacing: 0;
+            text-wrap: pretty;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .partner-list {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .partner-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px 16px;
+            border-radius: 18px;
+            background: #f8f9ff;
+            color: var(--text);
+            font-weight: 800;
+            border: 1px solid rgba(91, 95, 245, 0.1);
+        }
+
+        .partner-list li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 950;
+            flex: 0 0 auto;
+        }
+
+        .partner-note {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255, 176, 32, 0.14);
+            color: #92400e;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .faq-card {
+            padding: 24px;
+        }
+
+        .faq-card h3 {
+            font-size: 18px;
+            letter-spacing: 0;
+            margin-bottom: 8px;
+            text-wrap: balance;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .footer {
+            padding: 42px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .footer-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .footer-meta p {
+            margin: 0;
+        }
+
+        .footer-meta a {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        @media (max-width: 980px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid,
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                transform: none;
+            }
+
+            .problem-grid,
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid,
+            .pricing-grid,
+            .partner-box {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: min(100% - 16px, 1120px);
+            }
+
+            .container,
+            .hero-grid,
+            .split,
+            .product-card,
+            .mock-window,
+            .judge-card,
+            .partner-box,
+            .pricing-card,
+            .feature-card,
+            .problem-card,
+            .step-card,
+            .faq-card,
+            .task,
+            .report-row {
+                min-width: 0;
+            }
+
+            .hero h1,
+            .hero-copy,
+            h2,
+            .section-head p,
+            .problem-card h3,
+            .feature-card h3,
+            .step-card h3,
+            .pricing-card h3,
+            .judge-card h3,
+            .partner-box p,
+            .faq-card p,
+            .task strong,
+            .task p {
+                overflow-wrap: break-word;
+            }
+
+            .nav-inner {
+                height: auto;
+                padding: 12px 0;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-inner>.btn {
+                width: 100%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logo-mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 12px;
+            }
+
+            .hero {
+                padding: 42px 0 52px;
+                overflow: hidden;
+            }
+
+            .hero::before {
+                width: 280px;
+                height: 280px;
+                right: -74px;
+                top: -72px;
+            }
+
+            .hero::after {
+                width: 220px;
+                height: 220px;
+                left: -82px;
+                bottom: 28px;
+            }
+
+            .hero-grid {
+                gap: 28px;
+            }
+
+            .hero h1 {
+                font-size: clamp(31px, 9.8vw, 40px);
+                line-height: 1.12;
+                letter-spacing: 0;
+            }
+
+            .hero h1 > .hero-title-line {
+                margin-bottom: 3px;
+            }
+
+            .hero-title-chunk {
+                white-space: nowrap;
+            }
+
+            .hero-copy {
+                font-size: 16px;
+                line-height: 1.55;
+            }
+
+            section {
+                padding: 54px 0;
+            }
+
+            .hero-actions,
+            .footer-inner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .footer-meta {
+                justify-content: flex-start;
+            }
+
+            .btn {
+                width: 100%;
+                min-height: 44px;
+                white-space: normal;
+            }
+
+            .stat-grid,
+            .problem-grid,
+            .steps,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mock-body,
+            .judge-card {
+                padding: 18px;
+            }
+
+            .judge-card::after {
+                width: 170px;
+                height: 170px;
+                right: -8px;
+                top: -56px;
+            }
+
+            .product-card,
+            .partner-box,
+            .pricing-card,
+            .feature-card,
+            .problem-card,
+            .step-card,
+            .faq-card {
+                border-radius: 20px;
+            }
+
+            .product-card {
+                padding: 12px;
+            }
+
+            .stat-grid {
+                gap: 8px;
+            }
+
+            .stat {
+                padding: 10px;
+            }
+
+            .stat strong {
+                font-size: 20px;
+            }
+
+            .mock-window {
+                border-radius: 18px;
+            }
+
+            .task {
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: flex-start;
+                border-radius: 14px;
+            }
+
+            .badge {
+                justify-self: start;
+                min-width: 0;
+                white-space: normal;
+                line-height: 1.2;
+            }
+
+            .report-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                width: min(100% - 14px, 1120px);
+            }
+
+            .hero h1 {
+                font-size: clamp(29px, 9.1vw, 34px);
+                line-height: 1.1;
+            }
+
+            .hero-copy,
+            .section-head p,
+            .partner-box p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="#top" class="logo" aria-label="팀플재판소 홈">
+                <img class="logo-mark" src="/static/img/tfj-logo.svg" alt="" aria-hidden="true" />
+                <span>팀플재판소</span>
+            </a>
+            <nav class="nav-links" aria-label="주요 메뉴">
+                <a href="#problem">문제</a>
+                <a href="#features">기능</a>
+                <a href="#flow">사용법</a>
+                <a href="#pricing">가격</a>
+                <a href="#partners">제휴대학</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <a class="btn btn-primary" href="create-room">팀방 만들기</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="eyebrow">
+                        <img class="eyebrow-logo" src="/static/img/tfj-logo.svg" alt="" aria-hidden="true" />
+                        <span>팀플재판소 · TFJ</span>
+                    </div>
+                    <h1>
+                        <span class="hero-title-line hero-title-chunk">팀플 무임승차,</span>
+                        <span class="hero-title-line">
+                            <span class="hero-title-chunk">말로 싸우지 말고</span>
+                            <span class="hero-title-chunk">기록하세요.</span>
+                        </span>
+                    </h1>
+                    <p class="hero-copy">
+                        누가 뭘 맡았는지, 마감은 지켰는지, 진짜로 했는지. 팀플재판소에 남겨두면 나중에 “나도 했는데?” 같은 말이 줄어듭니다. 슬로건은 간단합니다. 무임승차 하는 자에게
+                        의사봉으로 후리기.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="create-room">팀방 만들기</a>
+                        <a class="btn btn-ghost" href="https://forms.gle/A2pwAkPUZUCwo1Z67" target="_blank"
+                            rel="noopener noreferrer">CBT / 사전예약</a>
+                    </div>
+                    <div class="trust-row">
+                        <span>✓ 링크 하나로 팀원 초대</span>
+                        <span>✓ 누가 뭘 했는지 자동 기록</span>
+                        <span>✓ 끝나면 리포트로 정리</span>
+                    </div>
+                </div>
+
+                <div class="product-card" aria-label="팀플재판소 대시보드 미리보기">
+                    <div class="mock-window">
+                        <div class="mock-top">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <div class="mock-body">
+                            <div class="court-label">📌 팀플재판소 개정 · 컴공개론 발표</div>
+                            <h2 class="dashboard-title">안녕하세요 팀장님. <br />제출까지 D-5, 총 70% 진행됐습니다.</h2>
+                            <div class="stat-grid">
+                                <div class="stat">
+                                    <small>완료 작업</small>
+                                    <strong>18</strong>
+                                </div>
+                                <div class="stat">
+                                    <small>지연 작업</small>
+                                    <strong>2</strong>
+                                </div>
+                                <div class="stat">
+                                    <small>활동 로그</small>
+                                    <strong>47</strong>
+                                </div>
+                            </div>
+                            <div class="task-list">
+                                <div class="task">
+                                    <div>
+                                        <strong>PPT 디자인</strong>
+                                        <p>서연 · 내일 마감</p>
+                                    </div>
+                                    <span class="badge yellow">진행중</span>
+                                </div>
+                                <div class="task">
+                                    <div>
+                                        <strong>자료조사 정리</strong>
+                                        <p>민준 · 오늘 18:20 완료</p>
+                                    </div>
+                                    <span class="badge green">완료</span>
+                                </div>
+                                <div class="task">
+                                    <div>
+                                        <strong>발표 대본 작성</strong>
+                                        <p>지훈 · 2일 지연</p>
+                                    </div>
+                                    <span class="badge red">지연</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="problem">
+            <div class="container">
+                <div class="section-head center">
+                    <div class="kicker">왜 팀플재판소인가</div>
+                    <h2>팀플이 터지는 이유는 대부분 기록이 없어서입니다.</h2>
+                    <p>카톡방은 말이 너무 많고, 노션은 안 들어오고, 구글독스는 결과물만 남습니다. 팀플재판소는 팀플 과정 자체를 남깁니다.</p>
+                </div>
+                <div class="problem-grid">
+                    <article class="problem-card">
+                        <div class="icon">🫥</div>
+                        <h3>애매한 역할 분배</h3>
+                        <p>“너 이거 해줘” 하고 넘어가면 나중에 꼭 말이 달라집니다.</p>
+                    </article>
+                    <article class="problem-card">
+                        <div class="icon">🌫️</div>
+                        <h3>아무도 모르는 진행도</h3>
+                        <p>결국 마감 전날 한 사람이 다 떠안게 됩니다.</p>
+                    </article>
+                    <article class="problem-card">
+                        <div class="icon">💥</div>
+                        <h3>어쩔 수 없는 기여도 싸움</h3>
+                        <p>자료조사, 정리, 수정, 피드백 같은 건 말 안 하면 티가 안 납니다.</p>
+                    </article>
+                    <article class="problem-card">
+                        <div class="icon">🏃</div>
+                        <h3>잠수 타는 팀원</h3>
+                        <p>답장도 늦고 결과물도 늦는데, 기록이 없으면 뭐라 하기도 애매합니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container split">
+                <div class="judge-card">
+                    <h3>팀플재판소 개정합니다.<br />증거부터 제출하세요.</h3>
+                    <p>팀플재판소는 팀원을 박제하는 앱이 아닙니다. 그냥 처음부터 역할, 마감, 작업 내역을 남겨서 나중에 억울한 사람이 덜 생기게 하는 앱입니다.</p>
+                    <div class="report-box">
+                        <div class="report-row">
+                            <span>민준</span>
+                            <div class="bar"><span style="width: 92%"></span></div>
+                            <span>92점</span>
+                        </div>
+                        <div class="report-row">
+                            <span>서연</span>
+                            <div class="bar"><span style="width: 86%"></span></div>
+                            <span>86점</span>
+                        </div>
+                        <div class="report-row">
+                            <span>지훈</span>
+                            <div class="bar"><span style="width: 48%"></span></div>
+                            <span>48점</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-head">
+                        <div class="kicker">해결 방식</div>
+                        <h2>처음에 정하고, 하면서 남기고, 끝나면 리포트로 뽑습니다.</h2>
+                        <p>조장님이 역할과 할 일을 등록하고, 팀원은 작업 상태와 증빙파일을 남깁니다. 마지막으로 리포트 PDF에서 팀원별 작업 내역과 기여도 참고 자료를 정리합니다.</p>
+                    </div>
+                    <a class="btn btn-primary" href="create-room">팀방 만들기</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <div class="section-head center">
+                    <div class="kicker">핵심 기능</div>
+                    <h2>팀플할 때 진짜 필요한 기능만 넣었습니다.</h2>
+                    <p>거창한 협업툴 말고, 대학교 팀플에서 자주 터지는 문제만 잡기.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="icon">🔗</div>
+                        <h3>팀방 만들고 링크 공유</h3>
+                        <p>과제명, 수업명, 제출일만 넣으면 팀방이 만들어집니다. 팀원은 링크로 들어오면 끝.</p>
+                    </article>
+                    <article class="feature-card highlight">
+                        <div class="icon">📝</div>
+                        <h3>역할이랑 마감 확정</h3>
+                        <p>역할과 마감 기한을 정확히 기록.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon">🧾</div>
+                        <h3>작업 내역 기록</h3>
+                        <p>작업 추가·완료·지연이 자동으로 남습니다. 나중에 말 바꿀 수 없게.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon">📊</div>
+                        <h3>기여도 참고 점수</h3>
+                        <p>완료율/팀원 평가/팀장 평가를 정리한 점수를 한눈에.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon">📄</div>
+                        <h3>PDF 리포트</h3>
+                        <p>진행 과정, 역할 분배, 작업 내역, 기여도 참고 자료까지 일목요연하게.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon">🔒</div>
+                        <h3>팀원 합의 기반</h3>
+                        <p>불편하게 기록하는 앱이 아닌, 모두에게 열린 기록 창구.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="flow">
+            <div class="container">
+                <div class="section-head center">
+                    <div class="kicker">사용법</div>
+                    <h2>만들고, 초대하고, 기록하고, 결과 보기.</h2>
+                </div>
+                <div class="steps">
+                    <article class="step-card">
+                        <div class="step-no">1</div>
+                        <h3>팀방 만들기</h3>
+                        <p>수업명, 과제명, 제출일만 입력해서 방 만들기.</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-no">2</div>
+                        <h3>팀원 초대</h3>
+                        <p>조원에게 링크 공유.</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-no">3</div>
+                        <h3>할 일 기록</h3>
+                        <p>역할, 할 일, 마감, 완료 여부가 자동으로 기록됩니다.</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-no">4</div>
+                        <h3>리포트 뽑기</h3>
+                        <p>각자가 한 일을 PDF로 정리.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <div class="section-head center">
+                    <div class="kicker">가격</div>
+                    <h2>커피값 한 번 내고, 팀플 스트레스는 줄이세요.</h2>
+                </div>
+                <div class="pricing-grid">
+                    <article class="pricing-card popular">
+                        <span class="plan-label">기본 무료</span>
+                        <h3>증거 수집</h3>
+                        <p>팀방, 역할, 마감, 기본 활동 로그 완전 무료로 시작.</p>
+                        <p>부담없이 시작.</p>
+                        <div class="price">0원</div>
+                        <ul>
+                            <li>팀방 생성</li>
+                            <li>최대 5명의 팀원 초대 링크</li>
+                            <li>조원별로 진행상황 확인 및 관리</li>
+                            <li>조원별 기여도 참고 점수 확인</li>
+                        </ul>
+                    </article>
+                    <article class="pricing-card">
+                        <span class="plan-label">추후 제공 예정</span>
+                        <h3>판결문 받기</h3>
+                        <p>컵라면 한 개 값으로, 끝난 팀플 기록을 깔끔하게 정리.</p>
+                        <div class="price">1,500원 <small>/ 1회</small></div>
+                        <ul>
+                            <li>팀방 생성</li>
+                            <li>최대 5명의 팀원 초대 링크</li>
+                            <li>조원별로 진행상황 확인 및 관리</li>
+                            <li>조원별 기여도 참고 점수 확인</li>
+                            <li>팀원별 작업 내역과 기여도 참고 자료가 포함된 리포트 PDF 다운로드</li>
+                        </ul>
+                    </article>
+                    <article class="pricing-card">
+                        <span class="plan-label">대규모 팀프로젝트</span>
+                        <h3>풀재판세션</h3>
+                        <p>커피값 한 번 나눠 내고 완벽하게 끝내기. </p>
+                        <div class="price">4,500원 <small>/ 팀</small></div>
+                        <ul>
+                            <li>팀방 생성</li>
+                            <li>최대 15명의 팀원 초대 링크</li>
+                            <li>조원별로 진행상황 확인 및 관리</li>
+                            <li>조원별 기여도 참고 점수 확인</li>
+                            <li>디자인 커스텀이 가능한 팀원별 작업 내역 리포트 PDF 다운로드</li>
+                            <li>상호평가, 마감 알림, 파일 첨부 확장</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="partners" class="partners">
+            <div class="container">
+                <div class="partner-box">
+                    <div>
+                        <span class="partner-badge">제휴대학 할인</span>
+                        <h2>아래 학교 학생은<br />1년간 모든 기능 무료.</h2>
+                        <!-- <p>아래 제휴대학 소속 학생은 CBT 신청 폼 제출 후 학생증, 학교 이메일 등으로 신분 확인을 거치면 팀플재판소를 1년 무료로 이용할 수 있습니다.</p> -->
+                        <div class="partner-note">대상 확인은 CBT 신청 폼 제출 후 개별 안내됩니다.</div>
+                    </div>
+                    <ul class="partner-list">
+                        <li>고려대학교 세종캠퍼스 · 공공정책대학</li>
+                        <li>한국공학대학교</li>
+                        <li>한양대학교</li>
+                        <li>포항공과대학교(포스텍)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <div class="section-head center">
+                    <!-- <div class="kicker">자주 묻는 질문</div> -->
+                    <h2>Q&A</h2>
+                </div>
+                <div class="faq-grid">
+                    <!-- <article class="faq-card">
+            <h3>팀원 신고앱</h3>
+            <p>아닙니다. 교수님에게 자동 신고하는 앱이 아니라, 팀 안에서 합의한 내용을 남기는 기록용 앱입니다.</p>
+          </article> -->
+                    <article class="faq-card">
+                        <h3>회원가입 해야 하나요?</h3>
+                        <p>팀원은 이름만 쓰면 참여 가능합니다.</p>
+                    </article>
+                    <article class="faq-card">
+                        <h3>기여도 참고 점수가 정답인가요?</h3>
+                        <p>정답은 아니지만, 아무 기록 없이 싸우는 것보다는 훨씬 낫게 만드는 참고 자료입니다.</p>
+                    </article>
+                    <article class="faq-card">
+                        <h3>교수님께 제출해도 되나요?</h3>
+                        <p>팀플 진행 요약과 팀원별 활동 내역을 PDF로 정리해 팀 내부 합의나 교수자 상담 시 참고 자료로 쓸 수 있습니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="logo">
+                <img class="logo-mark" src="/static/img/tfj-logo.svg" alt="" aria-hidden="true" />
+                <span>팀플재판소</span>
+            </div>
+            <div class="footer-meta">
+                <p>© 2026 팀플재판소 · TFJ(Task Force Judge)</p>
+                <a href="/status">서버상태 보기</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
+
+        ChannelIO('boot', {
+            "pluginKey": "c8875c7a-8689-48c9-80ee-a0a08e4f3ddb"
+        });
+    </script>
+    <script src="/static/js/pwa.js" defer></script>
+
+</body>
+
+</html>
